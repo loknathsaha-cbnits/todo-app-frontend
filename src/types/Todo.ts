@@ -4,3 +4,10 @@ export interface Todo {
   completed: boolean;
   dueDate: Date;
 }
+
+export interface ApiTodo {
+  id: number;
+  todo: string;
+  completed: boolean;
+  userId: number
+}

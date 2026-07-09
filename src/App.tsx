@@ -1,9 +1,4 @@
 import { useEffect, useState } from "react";
-// import AddTodo from "./components/AddTodo";
-// import { todos as initialTodos } from "./data/todos"
-// import type { Todo } from "./types/Todo";
-// import { v4 as uuidv4 } from "uuid";
-// import Test from "./components/Test";
 import TodoList from "./components/TodoList";
 import TodoInputModal from "./components/TodoInputModal";
 import { useTodoStore } from "./store";
@@ -12,12 +7,17 @@ function App() {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const todos = useTodoStore(state => state.todos)
   const addTodo = useTodoStore(state => state.addTodo)
+  const loadData = useTodoStore(state => state.loadData)
   const [isDark, setIsDark] = useState(()=>{
     return localStorage.getItem("theme") === "dark";
   });
 
   useEffect(()=>{
-    localStorage.setItem("todos", JSON.stringify(todos))
+    loadData()
+  }, [])
+
+  useEffect(()=>{
+      localStorage.setItem("todos", JSON.stringify(todos))
   },[todos]);
 
   useEffect(() => {
@@ -30,31 +30,6 @@ function App() {
 
   }, [isDark]);
 
-
-  // const toggleTodo = (id: string) => {
-  //     setTodos((prev) =>
-  //       prev.map( (todo) => todo.id === id ? { ...todo, completed: !todo.completed } : todo )
-  //     );
-  //   };
-
-  // const addTodo = (title: string, dueDate: Date) => {
-  //   const newTodo: Todo = {
-  //     id: uuidv4(),
-  //     title,
-  //     completed: false,
-  //     dueDate,
-  //   };
-
-  //   setTodos((prev) => [...prev, newTodo]);
-  // };
-
-  // const deleteTodo = (id: string) => {
-  //   setTodos((prev) => prev.filter((todo) => todo.id !== id));
-  // }
-
-  // const updateTodo = (id: string, title: string, dueDate: Date) => {
-  //   setTodos((prev) => prev.map((todo) => todo.id === id ? {...todo, title, dueDate}: todo))
-  // }
 
   return (
     <div className="min-h-screen bg-black dark:bg-gray-100">

@@ -20,11 +20,11 @@ export default function TodoInputModal({ onClose, onSubmit, initialTitle, initia
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/40">
-      <div className="w-96 rounded-lg bg-black dark:bg-white p-6 shadow-xl text-gray-900 dark:text-white">
+    <div className="fixed inset-0 flex items-center justify-center bg-black/40 ">
+      <div className="w-96 rounded-lg bg-black dark:bg-white p-6 shadow-xl text-gray-900 dark:text-white border-2 border-white">
         <h2 className="mb-4 text-xl font-semibold text-white dark:text-gray-950">Add Todo</h2>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} >
           <label className="mb-1 block text-sm font-medium text-white dark:text-gray-950">
             Todo Name
           </label>
